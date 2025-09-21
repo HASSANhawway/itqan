@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="ar"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نظام تسجيل دخول - إتقان المحاسبي</title><style>body{font-family:Tajawal,Arial,sans-serif;background-color:#f0f2f5;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;direction:rtl;background-image:linear-gradient(135deg,#f5f7fa 0,#c3cfe2 100%)}.container{background-color:#fff;padding:30px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.1);width:380px;max-width:95%;transition:all .3s ease}.container:hover{box-shadow:0 12px 28px rgba(0,0,0,.15)}h2{text-align:center;margin-bottom:24px;color:#0d9488;font-weight:700}input[type=email],input[type=password],input[type=text]{width:100%;padding:14px 16px;margin:10px 0;border-radius:8px;border:1px solid #e0e0e0;box-sizing:border-box;font-size:15px;transition:all .3s;background-color:#f8fafc}input[type=email]:focus,input[type=password]:focus,input[type=text]:focus{border-color:#0d9488;box-shadow:0 0 0 3px rgba(13,148,136,.1);outline:0}button{width:100%;padding:14px;background-color:#0d9488;color:#fff;border:none;border-radius:8px;margin-top:20px;cursor:pointer;font-size:16px;font-weight:600;transition:all .3s;letter-spacing:.5px}button:hover{background-color:#0f766e;transform:translateY(-1px);box-shadow:0 4px 12px rgba(13,148,136,.2)}button:active{transform:translateY(0)}.toggle{text-align:center;margin-top:20px;cursor:pointer;color:#0d9488;font-weight:600;transition:all .2s}.toggle:hover{text-decoration:underline;color:#0f766e}.logo{text-align:center;margin-bottom:24px;font-size:28px;font-weight:800;color:#0d9488;letter-spacing:-.5px}.form-footer{text-align:center;margin-top:24px;padding-top:16px;border-top:1px solid #eee;color:#666;font-size:14px}.error-message{color:#ef4444;font-size:14px;margin-top:4px;display:none}@media (max-width:480px){.container{padding:24px 20px;width:90%}.logo{font-size:24px}}</style></head><body><div class="container"><div class="logo">نظام إتقان المحاسبي</div><h2 id="form-title">تسجيل الدخول</h2><form id="login-form"><div><input type="email" id="login-email" placeholder="البريد الإلكتروني" required><div id="login-email-error" class="error-message">الرجاء إدخال بريد إلكتروني صحيح</div></div><div><input type="password" id="login-password" placeholder="كلمة المرور" required><div id="login-password-error" class="error-message">كلمة المرور مطلوبة</div></div><button type="submit">دخول</button></form><form id="signup-form" style="display:none"><div><input type="text" id="signup-name" placeholder="الاسم الكامل" required><div id="signup-name-error" class="error-message">الاسم مطلوب</div></div><div><input type="email" id="signup-email" placeholder="البريد الإلكتروني" required><div id="signup-email-error" class="error-message">الرجاء إدخال بريد إلكتروني صحيح</div></div><div><input type="password" id="signup-password" placeholder="كلمة المرور" required><div id="signup-password-error" class="error-message">كلمة المرور يجب أن تكون 6 أحرف على الأقل</div></div><div><input type="text" id="signup-company" placeholder="اسم الشركة" required><div id="signup-company-error" class="error-message">اسم الشركة مطلوب</div></div><button type="submit">تسجيل حساب جديد</button></form><div class="toggle" id="toggle-form">ليس لديك حساب؟ سجل هنا</div><div class="form-footer"><div>نظام إتقان المحاسبي &copy; 2025</div><button onclick="showPrivacyPolicy()" class="privacy-btn">سياسة الخصوصية</button></div></div><div id="privacyModal" class="modal"><div class="modal-content"><div class="modal-header"><h3>سياسة الخصوصية وشروط الاستخدام</h3><span class="close" onclick="closePrivacyPolicy()">&times;</span></div><div class="modal-body"><div class="policy-content" dir="rtl"><div class="policy-section"><h4>1. مقدمة</h4><p>مرحبًا بكم في موقع الاتقان المحاسبي. باستخدامك لهذا الموقع، فإنك توافق على الالتزام بشروط الاستخدام وسياسة الخصوصية التالية. الموقع مخصص لأغراض البحث والدراسة والتعليم فقط، ولا يجوز استخدامه لأغراض تجارية أو تشغيل الشركات.</p><div class="contact-info"><p><strong>مبرمج النظام :</strong><br>الاسم: حسن حواي معود<br>رقم الهاتف: 07862323107</p></div></div><div class="policy-section"><h4>2. الاستخدام المسموح به</h4><ul><li>الموقع مخصص للتعليم والبحث والدراسة الفردية.</li><li>أي استخدام تجاري أو مرتبط بتشغيل شركات أو تقديم خدمات مالية خارج نطاق التعليم غير مسموح به.</li><li>يُمنع نسخ أو إعادة نشر المحتوى لأغراض تجارية دون إذن صريح من إدارة الموقع.</li></ul></div><div class="policy-section"><h4>3. عدم المسؤولية</h4><ul><li>لا يتحمل المبرمج حسن حواي معود أو إدارة الموقع أي مسؤولية عن النتائج أو الأضرار الناتجة عن استخدام الموقع لأي غرض تجاري أو غير تعليمي.</li><li>المحتوى المقدم على الموقع للاطلاع الأكاديمي فقط، ولا يمكن الاعتماد عليه كمرجع قانوني أو مالي أو محاسبي دقيق لأي نشاط تجاري.</li><li>المستخدم يتحمل وحده مسؤولية أي استخدام للمعلومات خارج نطاق البحث والتعليم.</li></ul></div><div class="policy-section"><h4>4. جمع البيانات وخصوصية المستخدم</h4><ul><li>قد يقوم الموقع بجمع بعض البيانات الأساسية مثل البريد الإلكتروني أو اسم المستخدم لأغراض التسجيل وتحسين تجربة التعلم.</li><li>لن يتم مشاركة هذه البيانات مع أطراف ثالثة لأي غرض تجاري.</li><li>للمستخدم الحق في طلب حذف بياناته الشخصية في أي وقت.</li></ul></div><div class="policy-section"><h4>5. التعديلات على سياسة الاستخدام</h4><ul><li>يحق لإدارة الموقع تعديل شروط الاستخدام أو سياسة الخصوصية في أي وقت، وسيتم إعلام المستخدمين بالتحديثات عبر الموقع.</li><li>استمرار استخدام الموقع بعد أي تعديل يُعتبر موافقة ضمنية على الشروط الجديدة.</li></ul></div><div class="policy-section"><h4>6. القانون الواجب التطبيق</h4><p>تخضع هذه السياسة وشروط الاستخدام للقوانين المحلية السارية في الدولة التي يتم منها إدارة الموقع.</p></div><hr class="divider"><div class="policy-section english-version"><h4>Privacy Policy and Terms of Use – Al-Itqan Accounting Website</h4><div class="policy-subsection"><h5>1. Introduction</h5><p>Welcome to Al-Itqan Accounting Website. By using this site, you agree to comply with the following Terms of Use and Privacy Policy. This website is intended for research, study, and educational purposes only and may not be used for commercial purposes or running businesses.</p><div class="contact-info"><p><strong>Developer Contact:</strong><br>Name: Hassan Hawai Maoud<br>Phone: 07862323107</p></div></div><div class="policy-subsection"><h5>2. Permitted Use</h5><ul><li>The website is intended for individual learning, research, and study purposes only.</li><li>Any commercial use or use related to running businesses or providing financial services outside the scope of education is not allowed.</li><li>Copying or republishing content for commercial purposes without explicit permission from the site management is prohibited.</li></ul></div><div class="policy-subsection"><h5>3. Disclaimer</h5><ul><li>Hassan Hawai Maoud, the developer, and the site management are not responsible for any outcomes or damages resulting from using this website for any commercial or non-educational purpose.</li><li>The content provided on the website is for academic reference only and should not be relied upon as a legal, financial, or accounting reference for any commercial activity.</li><li>Users bear full responsibility for any use of the information outside the scope of research and education.</li></ul></div><div class="policy-subsection"><h5>4. Data Collection & Privacy</h5><ul><li>The website may collect basic data such as email addresses or usernames for registration purposes and to improve the learning experience.</li><li>This data will not be shared with third parties for any commercial purposes.</li><li>Users have the right to request deletion of their personal data at any time.</li></ul></div><div class="policy-subsection"><h5>5. Modifications</h5><ul><li>The site management reserves the right to modify the Terms of Use or Privacy Policy at any time, and users will be notified of updates through the website.</li><li>Continued use of the website after any changes constitutes implicit agreement to the new terms.</li></ul></div><div class="policy-subsection"><h5>6. Governing Law</h5><p>These Terms and Policy are governed by the applicable local laws of the country where the website is managed.</p></div></div></div></div><div class="modal-footer"><button onclick="closePrivacyPolicy()" class="btn-confirm">فهمت ووافقت على الشروط</button></div></div></div><style>.policy-section{margin-bottom:20px;padding:15px;background-color:#f9f9f9;border-radius:6px}.policy-section h4{color:#2c3e50;margin-top:0;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #e0e0e0}.policy-subsection{margin-bottom:15px}.policy-subsection h5{color:#34495e;margin:15px 0 10px 0;font-size:1.05em}.contact-info{background-color:#f0f7ff;padding:10px 15px;border-right:3px solid #3498db;margin:10px 0;border-radius:4px}.policy-section ul{padding-right:20px;margin:8px 0}.policy-section li{margin-bottom:8px;line-height:1.5}.english-version{direction:ltr;text-align:left}.english-version ul{padding-left:20px;padding-right:0}.divider{border:0;height:1px;background:#e0e0e0;margin:25px 0}.modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;background-color:rgba(0,0,0,.5);direction:rtl}.modal-content{background-color:#fff;margin:30px auto;padding:0;border-radius:8px;width:90%;max-width:600px;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 4px 20px rgba(0,0,0,.2)}.modal-header{padding:15px 20px;background:#f8f9fa;border-bottom:1px solid #e9ecef;display:flex;justify-content:space-between;align-items:center}.modal-header h3{margin:0;color:#2c3e50;font-size:1.3rem}.close{color:#6c757d;font-size:28px;font-weight:700;cursor:pointer;padding:0 10px}.close:hover{color:#343a40}.modal-body{padding:10px 20px;overflow-y:auto;flex:1}.policy-content{line-height:1.8;color:#333}.policy-content p{margin-bottom:15px}.modal-footer{padding:15px 20px;background:#f8f9fa;border-top:1px solid #e9ecef;text-align:left}.btn-confirm{background-color:#3498db;color:#fff;padding:10px 25px;border:none;border-radius:4px;cursor:pointer;font-size:1rem;transition:background-color .3s}.btn-confirm:hover{background-color:#2980b9}.privacy-btn{background:0 0;border:none;color:#3498db;cursor:pointer;padding:5px 0;font-size:.9rem;text-decoration:underline}.privacy-btn:hover{color:#2980b9}@media (max-width:768px){.modal-content{width:95%;margin:30px auto}.modal-header h3{font-size:1.1rem}.btn-confirm{width:100%;padding:12px}}</style><script>// Privacy Policy Modal Functions
+    function showPrivacyPolicy() {
+        document.getElementById('privacyModal').style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closePrivacyPolicy() {
+        document.getElementById('privacyModal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    // Close modal when clicking outside the modal content
+    window.onclick = function(event) {
+        const modal = document.getElementById('privacyModal');
+        if (event.target === modal) {
+            closePrivacyPolicy();
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const toggle = document.getElementById('toggle-form');
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const formTitle = document.getElementById('form-title');
+
+        // Toggle between login and signup forms
+        toggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            if(loginForm.style.display === 'none') {
+                loginForm.style.display = 'block';
+                signupForm.style.display = 'none';
+                formTitle.textContent = 'تسجيل الدخول';
+                toggle.textContent = 'ليس لديك حساب؟ سجل هنا';
+            } else {
+                loginForm.style.display = 'none';
+                signupForm.style.display = 'block';
+                formTitle.textContent = 'إنشاء حساب جديد';
+                toggle.textContent = 'لديك حساب؟ سجل الدخول';
+            }
+            // Clear all error messages when switching forms
+            document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+        });
+
+        // Simple validation function
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(String(email).toLowerCase());
+        }
+
+        // Show error message
+        function showError(inputId, message) {
+            const errorElement = document.getElementById(`${inputId}-error`);
+            if (errorElement) {
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+            }
+        }
+
+        // Hide error message
+        function hideError(inputId) {
+            const errorElement = document.getElementById(`${inputId}-error`);
+            if (errorElement) {
+                errorElement.style.display = 'none';
+            }
+        }
+
+        // Store users in localStorage
+        function getUsers() {
+            return JSON.parse(localStorage.getItem('users')) || [];
+        }
+
+        function saveUser(user) {
+            const users = getUsers();
+            users.push(user);
+            localStorage.setItem('users', JSON.stringify(users));
+        }
+
+        // Signup form submission
+        signupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Reset errors
+            document.querySelectorAll('#signup-form .error-message').forEach(el => el.style.display = 'none');
+            
+            // Get form values
+            const name = document.getElementById('signup-name').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const password = document.getElementById('signup-password').value.trim();
+            const company = document.getElementById('signup-company').value.trim();
+            
+            // Validation
+            let isValid = true;
+            
+            if (!name) {
+                showError('signup-name', 'الاسم مطلوب');
+                isValid = false;
+            }
+            
+            if (!email) {
+                showError('signup-email', 'البريد الإلكتروني مطلوب');
+                isValid = false;
+            } else if (!validateEmail(email)) {
+                showError('signup-email', 'الرجاء إدخال بريد إلكتروني صحيح');
+                isValid = false;
+            }
+            
+            if (!password) {
+                showError('signup-password', 'كلمة المرور مطلوبة');
+                isValid = false;
+            } else if (password.length < 6) {
+                showError('signup-password', 'كلمة المرور يجب أن تكون 6 أحرف على الأقل');
+                isValid = false;
+            }
+            
+            if (!company) {
+                showError('signup-company', 'اسم الشركة مطلوب');
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            // Check if email already exists
+            const users = getUsers();
+            if (users.some(user => user.email === email)) {
+                showError('signup-email', 'هذا البريد الإلكتروني مسجل مسبقاً');
+                return;
+            }
+            
+            // Create new user
+            const userId = 'user_' + Math.random().toString(36).substr(2, 9);
+            const newUser = {
+                id: userId,
+                name,
+                email,
+                password, // In a real app, you should hash the password
+                company,
+                createdAt: new Date().toISOString()
+            };
+            
+            // Save user
+            saveUser(newUser);
+            
+            // Show success message
+            alert('تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول.');
+            
+            // Switch to login form
+            toggle.click();
+            
+            // Clear form
+            signupForm.reset();
+        });
+
+        // Login form submission
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Reset errors
+            document.querySelectorAll('#login-form .error-message').forEach(el => el.style.display = 'none');
+            
+            // Get form values
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+            
+            // Validation
+            let isValid = true;
+            
+            if (!email) {
+                showError('login-email', 'البريد الإلكتروني مطلوب');
+                isValid = false;
+            } else if (!validateEmail(email)) {
+                showError('login-email', 'الرجاء إدخال بريد إلكتروني صحيح');
+                isValid = false;
+            }
+            
+            if (!password) {
+                showError('login-password', 'كلمة المرور مطلوبة');
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            // Check credentials
+            const users = getUsers();
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                // Set session
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('currentUser', JSON.stringify({
+                    id: user.id,
+                    name: user.name,
+                    email: user.email,
+                    company: user.company
+                }));
+                
+                // Redirect to main application
+                window.location.href = 'جديد.html';
+            } else {
+                showError('login-password', 'البريد الإلكتروني أو كلمة المرور غير صحيحة');
+            }
+        });
+
+        // Real-time validation for signup form
+        document.getElementById('signup-name').addEventListener('input', (e) => {
+            if (e.target.value.trim()) {
+                hideError('signup-name');
+            }
+        });
+        
+        document.getElementById('signup-email').addEventListener('input', (e) => {
+            const email = e.target.value.trim();
+            if (email && validateEmail(email)) {
+                hideError('signup-email');
+            }
+        });
+        
+        document.getElementById('signup-password').addEventListener('input', (e) => {
+            if (e.target.value.length >= 6) {
+                hideError('signup-password');
+            }
+        });
+        
+        document.getElementById('signup-company').addEventListener('input', (e) => {
+            if (e.target.value.trim()) {
+                hideError('signup-company');
+            }
+        });
+
+        // Real-time validation for login form
+        document.getElementById('login-email').addEventListener('input', (e) => {
+            const email = e.target.value.trim();
+            if (email && validateEmail(email)) {
+                hideError('login-email');
+            }
+        });
+        
+        document.getElementById('login-password').addEventListener('input', (e) => {
+            if (e.target.value) {
+                hideError('login-password');
+            }
+        });
+    });</script></body></html>

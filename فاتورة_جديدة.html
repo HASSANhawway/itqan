@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>طباعة الفاتورة</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet"><style>@media print{@page{size:A4;margin:0}body{margin:1.6cm}.no-print{display:none!important}}*{font-family:Tajawal,sans-serif;box-sizing:border-box;margin:0;padding:0}body{background-color:#f5f7fa;color:#333;font-size:14px;line-height:1.6;padding:20px}.invoice-container{max-width:800px;margin:0 auto;background:#fff;padding:30px;box-shadow:0 0 20px rgba(0,0,0,.1);border-radius:8px}.header{display:flex;justify-content:space-between;margin-bottom:20px;padding-bottom:20px;border-bottom:2px solid #eee}.info-container{display:flex;justify-content:space-between;margin-bottom:20px;padding:10px 15px;background:#f9f9f9;border-radius:5px;box-shadow:0 1px 3px rgba(0,0,0,.05);flex-wrap:wrap;gap:10px;direction:rtl}.customer-info{flex:1;min-width:200px;padding:0;background:0 0;box-shadow:none;margin:0;text-align:right;display:flex;flex-direction:column;justify-content:flex-start}.invoice-info-details{flex:1;min-width:200px;padding:0;background:0 0;box-shadow:none;margin:0;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;padding-top:58px}.customer-info h3,.invoice-info-details h3{color:#2c3e50;margin:0 0 5px 0;padding-bottom:2px;border-bottom:1px solid #3498db;display:inline-block;font-size:14px}.customer-info p,.invoice-info-details p{margin:3px 0;color:#333;line-height:1.3;font-size:13px}.company-info h1{color:#2c3e50;margin-bottom:10px}.invoice-info{text-align:left}.invoice-info p{margin:5px 0}.customer-info,.invoice-details{margin:20px 0;padding:15px;background:#f9f9f9;border-radius:5px}.section-title{color:#2c3e50;margin-bottom:15px;padding-bottom:5px;border-bottom:2px solid #3498db;display:inline-block}table{width:100%;border-collapse:collapse;margin:20px 0}td,th{padding:12px 15px;text-align:right;border-bottom:1px solid #ddd}th{background-color:#f2f2f2;font-weight:700}.totals{margin-top:20px;text-align:left;margin-right:auto;width:300px}.totals p{display:flex;justify-content:space-between;margin:10px 0}.totals .total{font-size:1.2em;font-weight:700;color:#2c3e50;border-top:2px solid #3498db;padding-top:10px;margin-top:10px}.notes{margin-top:30px;padding:15px;background:#f9f9f9;border-right:4px solid #3498db}.signature{margin-top:50px;text-align:left}.action-buttons{margin-top:30px;text-align:center}.btn{display:inline-block;padding:10px 20px;margin:0 10px;border:none;border-radius:4px;cursor:pointer;font-weight:700;text-decoration:none;transition:all .3s ease}.btn-print{background-color:#3498db;color:#fff}.btn-close{background-color:#e74c3c;color:#fff}.btn:hover{opacity:.9;transform:translateY(-2px)}.status{display:inline-block;padding:5px 10px;border-radius:3px;font-weight:700;font-size:.9em}.status-paid{background-color:#2ecc71;color:#fff}.status-unpaid{background-color:#e74c3c;color:#fff}.status-pending{background-color:#f39c12;color:#fff}</style></head><body><div class="invoice-container"><div class="header"><div class="company-info"><h1 id="companyName">---</h1><p id="companyAddress">---</p><p>هاتف:<span id="companyPhone">---</span></p><p>البريد الإلكتروني:<span id="companyEmail">---</span></p><p id="companyTaxNumber" style="display:none"></p></div><div class="invoice-info"><h2 id="invoiceTitle">فاتورة ضريبية</h2></div></div><div class="info-container"><div class="customer-info"><h3 class="section-title">معلومات العميل</h3><p>الاسم:<span id="customerName">---</span></p><p>رقم الهاتف:<span id="customerPhone">---</span></p><p>العنوان:<span id="customerAddress">---</span></p><p>الرقم الضريبي:<span id="customerTaxNumber">---</span></p></div><div class="invoice-info-details"><p>رقم الفاتورة:<span id="invoiceNumber">---</span></p><p>تاريخ الإصدار:<span id="invoiceDate">---</span></p><p>تاريخ الاستحقاق:<span id="dueDate">---</span></p><p>حالة الدفع:<span id="paymentStatus">---</span></p><p>طريقة الدفع:<span id="paymentMethod">---</span></p></div></div><div class="invoice-details"><h3 class="section-title">تفاصيل الفاتورة</h3><table><thead><tr><th>#</th><th>الوصف</th><th>الكمية</th><th>سعر الوحدة</th><th>الخصم</th><th>المجموع</th></tr></thead><tbody id="invoiceItems"></tbody></table><div class="totals"><p><span>المجموع الفرعي:</span><span id="subtotal">0.00 د.ع</span></p><p><span>الضريبة:</span><span id="tax">0.00 د.ع</span></p><p><span>الخصم:</span><span id="discount">0.00 د.ع</span></p><p class="total"><span>المجموع الكلي:</span><span id="total">0.00 د.ع</span></p><p><span>المبلغ المدفوع:</span><span id="paidAmount">0.00 د.ع</span></p><p class="total"><span>المتبقي:</span><span id="balance">0.00 د.ع</span></p></div></div><div class="notes"><h3 class="section-title">ملاحظات</h3><p id="invoiceNotes">---</p></div><div class="action-buttons no-print"><button class="btn btn-print" onclick="window.print()"><i class="fas fa-print"></i>طباعة الفاتورة</button><button class="btn btn-close" onclick="window.close()"><i class="fas fa-times"></i>إغلاق</button></div></div><script>// Get URL parameter by name
+        function getUrlParameter(name) {
+            name = name.replace(/[\[\]]/g, '\\$&');
+            const regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)');
+            const results = regex.exec(window.location.href);
+            if (!results) return null;
+            if (!results[2]) return '';
+            return decodeURIComponent(results[2].replace(/\+/g, ' '));
+        }
+
+        // Load invoice data from URL parameters
+        function loadInvoiceData() {
+            try {
+                // Get invoice data from URL
+                const invoiceDataParam = getUrlParameter('data');
+                
+                if (!invoiceDataParam) {
+                    showError('لا توجد بيانات فاتورة متاحة في الرابط');
+                    return;
+                }
+                
+                let invoiceData;
+                try {
+                    invoiceData = JSON.parse(decodeURIComponent(invoiceDataParam));
+                } catch (e) {
+                    console.error('Error parsing invoice data:', e);
+                    showError('خطأ في تحليل بيانات الفاتورة');
+                    return;
+                }
+                
+                if (!invoiceData || typeof invoiceData !== 'object') {
+                    showError('بيانات الفاتورة غير صالحة');
+                    return;
+                }
+                
+                // Helper function to safely set text content
+                function setTextContent(elementId, value) {
+                    const element = document.getElementById(elementId);
+                    if (element) {
+                        element.textContent = value || '---';
+                        return true;
+                    }
+                    return false;
+                }
+                
+                // Set company information with fallbacks
+                setTextContent('companyName', invoiceData.companyName || 'شركتك');
+                setTextContent('companyAddress', invoiceData.companyAddress || 'عنوان الشركة');
+                setTextContent('companyPhone', invoiceData.companyPhone || 'هاتف الشركة');
+                setTextContent('companyEmail', invoiceData.companyEmail || 'البريد الإلكتروني للشركة');
+                setTextContent('companyTaxNumber', invoiceData.companyTaxNumber || '');
+                setTextContent('companyEmail', invoiceData.companyEmail || 'البريد الإلكتروني للشركة');
+                
+                // Set invoice information with fallbacks
+                setTextContent('invoiceNumber', invoiceData.number || '---');
+                setTextContent('invoiceDate', invoiceData.date ? formatDate(invoiceData.date) : '---');
+                setTextContent('dueDate', invoiceData.dueDate ? formatDate(invoiceData.dueDate) : '---');
+                setTextContent('paymentMethod', invoiceData.paymentMethod || 'غير محدد');
+                setTextContent('paymentStatus', invoiceData.status || 'غير مدفوع');
+                
+                // Set customer information with fallbacks
+                const partyName = invoiceData.customerName || invoiceData.customer || invoiceData.partyName || 'عميل نقدي';
+                const partyPhone = invoiceData.customerPhone || invoiceData.partyPhone || '---';
+                const partyAddress = invoiceData.customerAddress || invoiceData.partyAddress || '---';
+                const partyTaxNo = invoiceData.customerTaxNumber || invoiceData.partyTaxNumber || '---';
+                setTextContent('customerName', partyName);
+                setTextContent('customerPhone', partyPhone);
+                setTextContent('customerAddress', partyAddress);
+                setTextContent('customerTaxNumber', partyTaxNo);
+                
+                // Update party section title based on invoice type if available
+                try {
+                    const header = document.querySelector('.customer-info h3');
+                    const type = (invoiceData.invoiceType || '').toLowerCase();
+                    if (header) {
+                        if (type.includes('purchase') || type.includes('buy') || type.includes('purchase_return') || type.includes('purchases')) {
+                            header.textContent = 'معلومات المورد';
+                        } else {
+                            header.textContent = 'معلومات العميل';
+                        }
+                    }
+                } catch (e) { /* ignore */ }
+                
+                // Render invoice items
+                if (invoiceData.items && Array.isArray(invoiceData.items)) {
+                    renderInvoiceItems(invoiceData.items);
+                } else {
+                    renderInvoiceItems([]);
+                }
+                
+                // Set payment status with styling
+                if (invoiceData.status) {
+                    const statusEl = document.getElementById('paymentStatus');
+                    if (statusEl) {
+                        statusEl.textContent = invoiceData.status;
+                        statusEl.className = ''; // Clear existing classes
+                        
+                        // Add status class
+                        if (invoiceData.status.includes('مدفوع') || invoiceData.status === 'مدفوع') {
+                            statusEl.classList.add('status-paid');
+                        } else if (invoiceData.status.includes('متأخر') || invoiceData.status === 'متأخر' || invoiceData.status === 'غير مدفوع') {
+                            statusEl.classList.add('status-unpaid');
+                        } else if (invoiceData.status.includes('جزئي') || invoiceData.status === 'جزئي') {
+                            statusEl.classList.add('status-pending');
+                        }
+                        
+                        // Add appropriate styling based on status
+                        if (invoiceData.status.toLowerCase().includes('مدفوع')) {
+                            statusEl.classList.add('status', 'status-paid');
+                        } else if (invoiceData.status.toLowerCase().includes('متأخر')) {
+                            statusEl.classList.add('status', 'status-unpaid');
+                        } else {
+                            statusEl.classList.add('status', 'status-pending');
+                        }
+                    }
+                }
+                
+                // Set invoice items
+                const tbody = document.querySelector('#invoiceItems tbody');
+                if (tbody) {
+                    tbody.innerHTML = ''; // Clear existing rows
+                    
+                    if (invoiceData.items && invoiceData.items.length > 0) {
+                        invoiceData.items.forEach((item, index) => {
+                            const row = document.createElement('tr');
+                            row.innerHTML = `
+                                <td>${index + 1}</td>
+                                <td>${item.description || 'بدون وصف'}</td>
+                                <td>${(item.quantity || 0).toLocaleString('ar-EG')}</td>
+                                <td>${formatCurrency(item.price || 0)}</td>
+                                <td>${item.discount > 0 ? formatCurrency(item.discount) : '0.00'}</td>
+                                <td>${formatCurrency(item.total || 0)}</td>
+                            `;
+                            tbody.appendChild(row);
+                        });
+                    } else {
+                        const row = document.createElement('tr');
+                        row.innerHTML = '<td colspan="6" style="text-align: center;">لا توجد عناصر في هذه الفاتورة</td>';
+                        tbody.appendChild(row);
+                    }
+                }
+                
+                // Helper function to format and set currency values
+                function setCurrency(elementId, value) {
+                    const element = document.getElementById(elementId);
+                    if (element) {
+                        element.textContent = formatCurrency(value || 0);
+                        return true;
+                    }
+                    return false;
+                }
+                
+                // Calculate and set totals
+                const subtotal = parseFloat(invoiceData.subtotal) || 0;
+                const tax = parseFloat(invoiceData.tax) || 0;
+                const discount = parseFloat(invoiceData.discount) || 0;
+                const total = parseFloat(invoiceData.total) || (subtotal + tax - discount);
+                let paidAmount = parseFloat(invoiceData.paidAmount) || 0;
+                let balance = parseFloat(invoiceData.balance);
+                
+                // If payments array exists, override paidAmount/balance based on it
+                if (Array.isArray(invoiceData.payments) && invoiceData.payments.length > 0) {
+                    try {
+                        const sum = invoiceData.payments.reduce((acc, p) => acc + (parseFloat(p.amount) || 0), 0);
+                        paidAmount = sum;
+                        balance = total - sum;
+                        renderPayments(invoiceData.payments, total);
+                        // Build summary for payment methods text
+                        const summary = invoiceData.payments
+                            .filter(p => (parseFloat(p.amount)||0) > 0)
+                            .map(p => `${mapPaymentLabel(p.method_code || p.method || '')}: ${formatCurrency(parseFloat(p.amount)||0)}`)
+                            .join(' + ');
+                        const pm = document.getElementById('paymentMethod');
+                        if (pm) pm.textContent = summary || (invoiceData.paymentMethod || 'غير محدد');
+                    } catch (e) {
+                        // fallback to defaults
+                        balance = (typeof balance === 'number') ? balance : (total - paidAmount);
+                    }
+                } else {
+                    balance = (typeof balance === 'number') ? balance : (total - paidAmount);
+                }
+                
+                // Update the display
+                setTextContent('subtotal', formatCurrency(subtotal));
+                setTextContent('tax', formatCurrency(tax));
+                setTextContent('discount', formatCurrency(discount));
+                setTextContent('total', formatCurrency(total));
+                setTextContent('paidAmount', formatCurrency(paidAmount));
+                setTextContent('balance', formatCurrency(balance));
+                
+                // Set notes
+                setTextContent('invoiceNotes', invoiceData.notes || 'شكراً لتعاملكم معنا');
+                
+                // Set notes and signature
+                setTextContent('invoiceNotes', invoiceData.notes || 'شكراً لتعاملكم معنا');
+                setTextContent('signerName', invoiceData.signerName || 'المسؤول');
+                setTextContent('signerTitle', invoiceData.signerTitle || 'المدير المالي');
+                
+                // Update the page title with the invoice number
+                if (invoiceData.number) {
+                    document.title = `فاتورة #${invoiceData.number} - ${document.title}`;
+                }
+                
+            } catch (error) {
+                console.error('Error loading invoice data:', error);
+                showError('حدث خطأ أثناء تحميل بيانات الفاتورة: ' + error.message);
+            }
+        }
+        
+        // Show error message
+        function showError(message) {
+            document.body.innerHTML = `
+                <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+                    <h2>خطأ</h2>
+                    <p>${message}</p>
+                    <button onclick="window.close()" style="margin-top: 20px; padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                        إغلاق النافذة
+                    </button>
+                </div>`;
+        }
+        
+        // Format date as DD/MM/YYYY
+        function formatDate(dateString) {
+            if (!dateString) return '---';
+            const date = new Date(dateString);
+            if (isNaN(date.getTime())) return '---';
+            
+            const day = String(date.getDate()).padStart(2, '0');
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const year = date.getFullYear();
+            
+            return `${day}/${month}/${year}`;
+        }
+        
+        // Format number as currency
+        function formatCurrency(amount) {
+            if (isNaN(amount)) amount = 0;
+            return new Intl.NumberFormat('ar-IQ', {
+                style: 'decimal',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(amount) + ' د.ع';
+        }
+        
+        // Get status class for styling
+        function getStatusClass(status) {
+            if (!status) return 'status-unpaid';
+            
+            const statusText = status.toLowerCase();
+            if (statusText.includes('مدفوع') || statusText === 'paid') {
+                return 'status-paid';
+            } else if (statusText.includes('معلق') || statusText === 'pending') {
+                return 'status-pending';
+            } else {
+                return 'status-unpaid';
+            }
+        }
+        
+        // Load invoice data when the page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadInvoiceData();
+            // Apply invoice type label from localStorage if present
+            try {
+                const lbl = localStorage.getItem('invoiceTypeLabel');
+                if (lbl) {
+                    const t = document.getElementById('invoiceTitle');
+                    if (t) t.textContent = lbl;
+                }
+            } catch (e) { /* ignore */ }
+            
+            // Add print event listener to ensure content is properly displayed before printing
+            window.addEventListener('beforeprint', function() {
+                // Force a reflow to ensure all elements are properly rendered
+                document.body.offsetHeight;
+            });
+        });
+        
+        // Function to render invoice items
+        function renderInvoiceItems(items) {
+            const tbody = document.getElementById('invoiceItems');
+            if (!tbody) return;
+            
+            // Clear existing rows
+            tbody.innerHTML = '';
+            
+            if (!items || !Array.isArray(items) || items.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = '<td colspan="6" class="text-center">لا توجد عناصر في الفاتورة</td>';
+                tbody.appendChild(row);
+                return;
+            }
+            
+            // Add a row for each item
+            items.forEach((item, index) => {
+                const row = document.createElement('tr');
+                const quantity = parseFloat(item.quantity) || 0;
+                const price = parseFloat(item.price) || 0;
+                const discount = parseFloat(item.discount) || 0;
+                const total = (quantity * price) * (1 - (discount / 100));
+                
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${item.description || 'عنصر غير محدد'}</td>
+                    <td>${quantity.toFixed(2)}</td>
+                    <td>${price.toLocaleString('ar-IQ', {minimumFractionDigits: 2})} د.ع</td>
+                    <td>${discount}%</td>
+                    <td>${total.toLocaleString('ar-IQ', {minimumFractionDigits: 2})} د.ع</td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+        
+        // Map internal method code to Arabic label
+        function mapPaymentLabel(code) {
+            const c = String(code || '').toUpperCase();
+            if (c === 'CASH') return 'نقدي';
+            if (c === 'BANK') return 'بنك';
+            if (c === 'CREDIT' || c === 'AJEL') return 'آجل';
+            return code || 'غير محدد';
+        }
+        
+        // Render payments table if provided
+        function renderPayments(payments, total) {
+            const tbody = document.getElementById('paymentsBody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            const list = Array.isArray(payments) ? payments : [];
+            if (list.length === 0) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = '<td colspan="3" style="text-align:center;">لا توجد مدفوعات</td>';
+                tbody.appendChild(tr);
+                return;
+            }
+            list.forEach(p => {
+                const amount = parseFloat(p.amount) || 0;
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${mapPaymentLabel(p.method_code || p.method || '')}</td>
+                    <td>${formatCurrency(amount)}</td>
+                    <td>${p.notes ? String(p.notes) : ''}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+            // If there is remainder, show a row for CREDIT (آجل)
+            try {
+                const sum = list.reduce((a,p)=>a + (parseFloat(p.amount)||0), 0);
+                const remainder = Math.max(0, (parseFloat(total)||0) - sum);
+                if (remainder > 0.0001) {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>آجل</td>
+                        <td>${formatCurrency(remainder)}</td>
+                        <td>تلقائي - الفرق عن الإجمالي</td>
+                    `;
+                    tbody.appendChild(tr);
+                }
+            } catch (e) { /* ignore */ }
+        }</script></body></html>
